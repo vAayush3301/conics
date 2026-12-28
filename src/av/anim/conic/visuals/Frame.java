@@ -5,6 +5,8 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
 public class Frame extends JFrame implements KeyListener {
+    private Timer timer;
+
     public Frame(JPanel panel) {
         this.setTitle("Conics");
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -12,10 +14,17 @@ public class Frame extends JFrame implements KeyListener {
         this.setUndecorated(true);
         this.addKeyListener(this);
         this.add(panel);
+
+        timer = new Timer(16, e -> {
+            panel.repaint();
+        });
     }
 
     public void visibility(boolean visibility) {
         this.setVisible(visibility);
+        if (visibility) {
+            timer.start();
+        } else timer.stop();
     }
 
     @Override
