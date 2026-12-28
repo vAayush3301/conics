@@ -17,7 +17,7 @@ public class Frame extends JFrame implements KeyListener {
 
         timer = new Timer(16, e -> {
             if (panel instanceof Ellipse) {
-                ((Ellipse) panel).update();
+                ((Ellipse)panel).update();
             }
 
             panel.repaint();
