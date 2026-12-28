@@ -1,18 +1,21 @@
 package av.anim.conic.models;
 
 import java.awt.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class Point {
+    private final Color color;
     private float x, y;
-    private Color pColor;
     private float dirX, dirY;
 
-    public Point(float x, float y, Color pColor) {
+    public Point(float x, float y, Color color) {
         this.x = x;
         this.y = y;
-        this.pColor = pColor;
+        this.color = color;
 
-        double angle = Math.random() * 2 * Math.PI;
+        double angle = ThreadLocalRandom.current()
+                .nextDouble(0, 2 * Math.PI);
+
         float speed = 3.0f;
 
         dirX = (float) (speed * Math.cos(angle));
@@ -51,7 +54,7 @@ public class Point {
         this.dirY = dirY;
     }
 
-    public Color getpColor() {
-        return pColor;
+    public Color getColor() {
+        return color;
     }
 }

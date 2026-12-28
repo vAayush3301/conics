@@ -19,8 +19,11 @@ public class Frame extends JFrame implements KeyListener {
             if (panel instanceof Ellipse) {
                 ((Ellipse) panel).update();
             }
+
             panel.repaint();
         });
+
+        timer.setCoalesce(true);
     }
 
     public void visibility(boolean visibility) {
