@@ -43,6 +43,7 @@ public class Ellipse extends JPanel {
 
         g2.drawOval((int) (initPoint.getX() + initDirX - 2.5), (int) (initPoint.getY() + initDirY - 2.5), 10, 10);
         movePoint(initPoint, (int) (initPoint.getX() + initDirX - 2.5), (int) (initPoint.getY() + initDirY - 2.5));
+        reflectPoint(initPoint);
     }
 
     private void drawEllipse(Graphics2D g2) {
@@ -55,5 +56,34 @@ public class Ellipse extends JPanel {
     private void movePoint(Point point, int x, int y) {
         point.setX(x);
         point.setY(y);
+    }
+
+    private void reflectPoint(Point point) {
+        float x = point.getX();
+        float y = point.getY();
+
+        float a = (float) (major / 2.0);
+        float b = (float) (minor / 2.0);
+
+        float eq = x * x / (a * a) + y * y / (b * b);
+
+        if (eq < 1.0f) return;
+
+        float dirX = point.getDirX();
+        float dirY = point.getDirY();
+
+        float nX = x / (a * a);
+        float nY = y / (b * b);
+
+        float dot = dirX * nX + dirY * nY;
+        float n2 = nX * nX + nY * nY;
+
+        if (dot <= 0) return;
+
+        initDirX = dirX - 2 * dot * nX / n2;
+        initDirY = dirY - 2 * dot * nY / n2;
+
+        point.setDirX(initDirX);
+        point.setDirY(initDirY);
     }
 }
