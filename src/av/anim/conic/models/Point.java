@@ -3,48 +3,55 @@ package av.anim.conic.models;
 import java.awt.*;
 
 public class Point {
-    private int x, y;
-    private int pX, pY;
+    private float x, y;
     private Color pColor;
     private float dirX, dirY;
 
-    public Point(int x, int y, Color pColor) {
+    public Point(float x, float y, Color pColor) {
         this.x = x;
         this.y = y;
         this.pColor = pColor;
+
+        double angle = Math.random() * 2 * Math.PI;
+        float speed = 3.0f;
+
+        dirX = (float) (speed * Math.cos(angle));
+        dirY = (float) (speed * Math.sin(angle));
     }
 
-    public int getX() {
+    public float getX() {
         return x;
     }
 
-    public void setX(int x) {
-        this.pX = this.x;
+    public void setX(float x) {
         this.x = x;
     }
 
-    public int getY() {
+    public float getY() {
         return y;
     }
 
-    public void setY(int y) {
-        this.pY = this.y;
+    public void setY(float y) {
         this.y = y;
     }
 
     public float getDirX() {
-        return x - pX;
-    }
-
-    public float getDirY() {
-        return y - pY;
+        return dirX;
     }
 
     public void setDirX(float dirX) {
         this.dirX = dirX;
     }
 
+    public float getDirY() {
+        return dirY;
+    }
+
     public void setDirY(float dirY) {
         this.dirY = dirY;
+    }
+
+    public Color getpColor() {
+        return pColor;
     }
 }

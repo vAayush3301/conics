@@ -4,14 +4,13 @@ import av.anim.conic.models.Point;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.Random;
+import java.util.ArrayList;
 
 public class Ellipse extends JPanel {
     private final int major, minor;
     private final double abs_focus;
-    private float initDirX, initDirY;
     private Point initPoint;
-    private Point[] points;
+    private ArrayList<Point> points;
 
     public Ellipse(int major, int minor) {
         this.setLayout(null);
@@ -23,11 +22,29 @@ public class Ellipse extends JPanel {
 
         this.abs_focus = Math.sqrt((major * major) - (minor * minor)) / 2;
 
-        initDirX = new Random().nextFloat(-1, 1);
-        initDirX = new Random().nextFloat(-1, 1);
+        initPoint = new Point((int) abs_focus, 0, randomColor());
+        points = new ArrayList<>();
+        points.add(initPoint);
+    }
 
-        initPoint = new Point((int) abs_focus, 0, Color.GREEN);
-        points = new Point[]{initPoint};
+    private static Color randomColor() {
+        return Color.getHSBColor(
+                (float) Math.random(),
+                0.8f,
+                1.0f
+        );
+    }
+
+    public void update() {
+        int count = points.size();
+
+        for (int i = 0; i < count; i++) {
+            Point p = points.get(i);
+
+            movePoint(p);
+            reflectPoint(p);
+            pointOnFocus(p);
+        }
     }
 
     @Override
@@ -41,9 +58,17 @@ public class Ellipse extends JPanel {
 
         drawEllipse(g2);
 
-        g2.drawOval((int) (initPoint.getX() + initDirX - 2.5), (int) (initPoint.getY() + initDirY - 2.5), 10, 10);
-        movePoint(initPoint, (int) (initPoint.getX() + initDirX - 2.5), (int) (initPoint.getY() + initDirY - 2.5));
-        reflectPoint(initPoint);
+        for (Point point : points) {
+            g2.setColor(point.getpColor());
+
+            g2.fillOval(
+                    (int) (point.getX() - 2),
+                    (int) (point.getY() - 2),
+                    4, 4
+            );
+        }
+
+        g2.dispose();
     }
 
     private void drawEllipse(Graphics2D g2) {
@@ -53,9 +78,9 @@ public class Ellipse extends JPanel {
         g2.drawOval((int) abs_focus, 0, 2, 2);
     }
 
-    private void movePoint(Point point, int x, int y) {
-        point.setX(x);
-        point.setY(y);
+    private void movePoint(Point point) {
+        point.setX(point.getX() + point.getDirX());
+        point.setY(point.getY() + point.getDirY());
     }
 
     private void reflectPoint(Point point) {
@@ -80,10 +105,22 @@ public class Ellipse extends JPanel {
 
         if (dot <= 0) return;
 
-        initDirX = dirX - 2 * dot * nX / n2;
-        initDirY = dirY - 2 * dot * nY / n2;
+        point.setDirX(dirX - 2 * dot * nX / n2);
+        point.setDirY(dirY - 2 * dot * nY / n2);
+    }
 
-        point.setDirX(initDirX);
-        point.setDirY(initDirY);
+    private void pointOnFocus(Point point) {
+        float x = point.getX();
+        float y = point.getY();
+
+        float tolerance = 3.0f;
+
+        if (Math.abs(y) < tolerance &&
+                (Math.abs(x - abs_focus) < tolerance ||
+                        Math.abs(x + abs_focus) < tolerance)) {
+
+            Point newPoint = new Point(x, y, randomColor());
+            points.add(newPoint);
+        }
     }
 }
